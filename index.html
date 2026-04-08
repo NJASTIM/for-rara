@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>For Rara 💌</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      overflow: hidden;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      max-width: 400px;
+    }
+
+    button {
+      margin: 10px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .yes { background: #ff6b81; color: white; }
+    .no { background: #ccc; }
+
+    .hidden {
+      display: none;
+    }
+
+    h1 {
+      color: #ff6b81;
+    }
+
+    /* ❤️ Animasi hati jatuh */
+    .heart {
+      position: absolute;
+      top: -10px;
+      color: red;
+      font-size: 20px;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- 🎵 Musik -->
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+
+<div class="container">
+  <div class="card" id="start">
+    <h2>Hai Rara 👀</h2>
+    <p>Kamu mau buka surat ini?</p>
+    <button class="yes" onclick="openCard()">Buka 💌</button>
+    <button class="no" onclick="nope()">Nggak 😅</button>
+  </div>
+
+  <div class="card hidden" id="letter">
+    <h1>Happy Birthday 🎉</h1>
+    <p>
+      Hai Rara...<br><br>
+      Semoga hari kamu penuh kebahagiaan yaa 😊<br>
+      Tetap jadi orang yang seru dan baik kayak sekarang.<br><br>
+      Dari seseorang yang diam-diam peduli 😛
+    </p>
+  </div>
+</div>
+
+<script>
+function openCard() {
+  document.getElementById("start").classList.add("hidden");
+  document.getElementById("letter").classList.remove("hidden");
+
+  // play musik
+  document.getElementById("music").play();
+
+  startHearts();
+}
+
+function nope() {
+  alert("Yahh, coba pencet 'Buka' ajaa 😭");
+}
+
+// ❤️ generate hati jatuh
+function startHearts() {
+  setInterval(() => {
+    let heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 5000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
